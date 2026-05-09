@@ -1,0 +1,5 @@
+#root {
+  width: 1126px; /* <--- C'est ça le coupable ! */
+  margin: 0 auto;
+  text-align: center;
+}

@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* On garde juste une base propre pour le scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #020617; /* Assure un fond noir uni dès le chargement */
+}
