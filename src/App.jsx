@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Brain, Rocket, Activity, Globe, BookOpen, Star, Database, Code, Terminal, Cpu, Layout, ShoppingBag, Truck, Link, ExternalLink, Briefcase } from 'lucide-react';
+import { Mail, Brain, Rocket, Activity, Globe, BookOpen, Star, Database, Code, Terminal, Cpu, Layout, ShoppingBag, Truck, Link, ExternalLink, Briefcase, FileText } from 'lucide-react';
 import { FiGithub, FiLinkedin } from 'react-icons/fi';
 
 import { 
@@ -10,6 +10,7 @@ import {
 import spcLogo from './assets/spc-logo.jpg';
 import skazyLogo from './assets/skazy-logo.jpg';
 import provincesudLogo from './assets/province-sud-logo.png';
+import profilePic from './assets/Astride.png';
 
 const App = () => {
   const [lang, setLang] = useState('FR');
@@ -18,7 +19,8 @@ const App = () => {
     FR: {
       nav: ["Parcours", "Projets", "Stack", "Contact"],
       heroTitle: "Étudiante en IA",
-      // heroSub: ""
+      heroSub: "Candidate Ingénieure IA",
+      heroQuote: "'Coder l'esprit pour libérer l'avenir.'",
       heroDesc: "Actuellement en Licence IA à l'Université Côte d'Azur, je me prépare à devenir ingénieure en Australie. Je combine expertise en Machine Learning et vision stratégique pour créer des solutions à fort impact.",
       visionTitle: "Vision & Philosophie",
       visionText: "Je ne vois pas l'IA comme une simple suite d'algorithmes, mais comme un levier pour résoudre les défis complexes de notre siècle. Mon double parcours d'étudiante en IA et d'entrepreneure me permet de naviguer entre la rigueur technique et la vision stratégique. Mon objectif : utiliser la technologie pour bâtir un futur plus intelligent et plus humain.",
@@ -98,16 +100,18 @@ const App = () => {
       ],
       projectsTitle: "Projets & Recherche",
       projects: [
-        { title: "OCR avec PyTorch", date: "2026", desc: "Reconnaissance de caractères manuscrits via Deep Learning.", tag: "Deep Learning", icon: <SiPytorch className="text-orange-500" /> },
-        { title: "IA & Santé Mentale", date: "2025", desc: "Modèle prédictif des risques de dépression (ML).", tag: "IA Médicale", icon: <Activity className="text-blue-400" /> },
-        { title: "Systèmes Multi-Agents", date: "2026", desc: "Coordination autonome décentralisée et planification.", tag: "IA Symbolique", icon: <Cpu className="text-purple-400" /> },
-        { title: "Data Analysis", date: "Kaggle", desc: "Analyse de flux et prédiction de temps d'attente.", tag: "Data Science", icon: <Database className="text-cyan-400" /> }
+        { title: "OCR avec PyTorch", date: "2026", desc: "Reconnaissance de caractères manuscrits via Deep Learning. Modèle CNN atteignant 95% d'accuracy sur MNIST.", tag: "Deep Learning", icon: <SiPytorch className="text-orange-500" />, link: "https://github.com/astridesaman/ocr-pytorch" },
+        { title: "IA & Santé Mentale", date: "2025", desc: "Modèle prédictif des risques de dépression (ML). Classification binaire avec AUC de 0.87 sur données médicales.", tag: "IA Médicale", icon: <Activity className="text-blue-400" />, link: "https://github.com/astridesaman/ai-mental-health" },
+        { title: "Systèmes Multi-Agents", date: "2026", desc: "Coordination autonome décentralisée et planification. Simulation multi-agent avec taux de succès de 92%.", tag: "IA Symbolique", icon: <Cpu className="text-purple-400" />, link: "https://github.com/astridesaman/multi-agent-systems" }
       ],
       footerDesc: "Future Ingénieure IA | Engagée pour une technologie responsable.",
     },
     EN: {
       nav: ["Path", "Projects", "Stack", "Contact"],
-      heroTitle: "AI Student",      heroDesc: "Currently studying AI at Université Côte d'Azur, preparing for an engineering career in Australia. Blending Machine Learning expertise with strategic vision.",
+      heroTitle: "AI Student",  
+      heroSub: "AI Engineering Candidate",  
+      heroQuote: "'Coding the mind to unlock the future.'",  
+      heroDesc: "Currently studying AI at Université Côte d'Azur, preparing for an engineering career in Australia. Blending Machine Learning expertise with strategic vision.",
       visionTitle: "Vision & Philosophy",
       visionText: "I don't see AI as just a set of algorithms, but as a lever to solve our century's complex challenges. My dual background in AI and entrepreneurship allows me to bridge technical rigor and strategic vision. My goal: using technology to build a smarter, more human future.",
       stackTitle: "Technical Stack",
@@ -217,25 +221,50 @@ const App = () => {
         </div>
       </nav>
 
-      {/* HERO */}
-      <section className="relative pt-44 pb-24 px-6 flex flex-col items-center text-center">
-        <div className="absolute top-20 w-72 h-72 bg-indigo-600/10 rounded-full blur-[120px] -z-10"></div>
-        {/*<div className="mb-6 px-4 py-1 border border-indigo-500/30 rounded-full bg-indigo-500/5 text-[10px] font-bold text-indigo-400 uppercase tracking-[0.2em]">
-          Future AI Engineer • Australia 2026
-        </div>*/}
-        <h1 className="text-5xl md:text-7xl font-bold mb-8 text-white max-w-4xl leading-tight">
-          {t.heroTitle} <br /> <span className="text-indigo-400">{t.heroSub}</span>
-        </h1>
-        <p className="text-lg text-slate-400 mb-10 leading-relaxed max-w-2xl">{t.heroDesc}</p>
-
-        <p className="text-base italic text-indigo-300/80 mb-10 font-light tracking-wide border-l border-indigo-500/30 pl-4">
-        "Coder l'esprit pour libérer l'avenir."
-      </p>
+      {/* HERO SECTION AVEC PHOTO */}
+      <section className="relative pt-32 pb-20 px-6 overflow-hidden">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          
+          {/* TEXTE (GAUCHE) */}
+          <div className="z-10 text-left">
+        
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 text-white leading-tight">
+              {t.heroTitle} <br /> <span className="text-indigo-400">{t.heroSub}</span>
+            </h1>
+            <p className="text-lg text-slate-400 mb-6 leading-relaxed max-w-xl">
+              {t.heroDesc}
+            </p>
+            <p className="text-md italic text-indigo-300/80 mb-8 font-light border-l-2 border-indigo-500/30 pl-4">
+              {t.heroQuote}
+            </p>
             
-        <div className="flex gap-4">
-          <a href="https://linkedin.com/in/astridesaman" target="_blank" rel="noreferrer" className="p-3 border border-slate-700 rounded-full hover:bg-slate-800 transition-colors"><FiLinkedin size={20} /></a>
-          <a href="https://github.com/astridesaman" target="_blank" rel="noreferrer" className="p-3 border border-slate-700 rounded-full hover:bg-slate-800 transition-colors"><FiGithub size={20} /></a>
-          <a href="mailto:astridesmn@gmail.com" className="p-3 border border-slate-700 rounded-full hover:bg-slate-800 transition-colors"><Mail size={20} /></a>
+            <div className="flex flex-wrap gap-4">
+              <a href="https://linkedin.com/in/astridesaman" className="flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full font-bold transition-all transform hover:scale-105">
+                <FiLinkedin /> LinkedIn
+              </a>
+              <a href="#" className="flex items-center gap-2 px-6 py-3 border border-slate-700 hover:bg-slate-800 rounded-full font-bold transition-all">
+                <FileText size={18} /> CV (PDF)
+              </a>
+            </div>
+          </div>
+
+          {/* PHOTO (DROITE) */}
+          <div className="relative flex justify-center lg:justify-end">
+            <div className="relative w-72 h-72 md:w-96 md:h-96">
+              {/* Halos décoratifs */}
+              <div className="absolute inset-0 bg-indigo-600/20 rounded-full blur-[80px] -z-10 animate-pulse"></div>
+              <div className="absolute -top-4 -right-4 w-24 h-24 bg-cyan-500/20 rounded-full blur-[40px] -z-10"></div>
+              
+              {/* Image avec bordure stylisée */}
+              <div className="w-full h-full rounded-3xl border-2 border-slate-800 p-3 bg-slate-900/50 backdrop-blur-sm overflow-hidden transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                <img 
+                  src={profilePic} 
+                  alt="Astride Saman" 
+                  className="w-full h-full object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-700"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
